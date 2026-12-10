@@ -1,0 +1,93 @@
+/**
+* genurates the full menu with all cobinations and there price
+*/
+
+public class Menu {
+
+/**
+*prints the 128 cobinations and returns the total number generated
+*
+*@return the total number of combinations (128)
+*/
+
+public long printMenu() {
+//store toping names
+String[] toppings = { "Ketchup", "Mustard", "Chopped Onions", "Tomato Wedge", "Sweet Relish", "Sport Peppers", "Sauerkraut" };
+//store the prices
+int[] prices = {15, 17, 20, 25, 30, 35, 45};
+
+//base price
+int basePrice = 99;
+
+//combination counter
+long count = 0;
+
+//loop all possible topping numbers
+for (int targetToppings = 0; targetToppings <= toppings.length; targetToppings++) {
+//generate combinations so that they are in the correct order
+count = printCombinations(toppings, prices, 0, targetToppings, "", basePrice, count);
+}
+
+//return the final count
+return count;
+}
+
+/**
+*prints out the hot dogs with the spicific topping
+*
+*@param toppings avalibe toppings
+*@param prices topping prices
+*@param startIndex toppings arry
+*@param remaining the number of toppings still needed to finish the combination
+*@param currentList string of the toppings chosen
+*@param currentPrice the total price
+*@param count menu item index
+*@return the updated menu count after finishing
+*/
+
+private long printCombinations(String[] toppings, int[] prices, int sartIndex, int remaining, String currentList, int currentPrice, longcount) {
+// no more toppings needed
+if (remaining == 0) {
+// string that lets you know the toppings
+String description = currentList.isEmpty()
+? "Dog in Bun"
+: "Dog in Bun with " + currentList;
+
+//converting cents into dollars
+double dollarPrice = currrentPrice / 100.0;
+
+//formatting the menu propurly
+System.out.printf("%-3d %-82s $%.2f%n", count, description, dollarPrice);
+
+//combination count
+return count + 1;
+}
+
+//go throught the remaing toppings in order
+for (int i = startIndex; i <= toppings.length - remaining; i++) {
+String nextList = currentList.isEmpty()
+? toppings[i]
+: currentList + ", " + toppings[i];
+
+//pick the reamaning toppings
+count = printCombinations(toppings, prices, i + 1, reamining - 1, nextList, currentPrice + prices[i], count);
+}
+
+//updated count
+return count;
+}
+
+/**
+*run and verify
+*
+*@param comand-line
+*/
+public static void main(String[] args) {
+//print the menu
+Menu obj = new Menu();
+long count = obj.printMenu();
+
+//verify 128 comboes
+assert count == 128;
+}
+}
